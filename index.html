@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos de Pago - Yahir</title>
+    <style>
+        /* Estilos básicos para que se vea moderna y limpia */
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            background-color: #f0f2f5; 
+            margin: 0; 
+            padding: 20px;
+        }
+        .card { 
+            background: white; 
+            padding: 2rem; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            text-align: center; 
+            max-width: 400px; 
+            width: 100%; 
+            box-sizing: border-box;
+        }
+        .bank-details { 
+            background: #f8f9fa; 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            margin-bottom: 1.5rem; 
+            text-align: left; 
+            border: 1px solid #e1e4e8;
+        }
+        .bank-details p { margin: 5px 0; color: #333; }
+        .copy-btn { 
+            background: #000000; 
+            color: white; 
+            border: none; 
+            padding: 10px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 0.9rem; 
+            margin-top: 15px; 
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #333333; }
+        .whatsapp-btn { 
+            background: #25D366; 
+            color: white; 
+            text-decoration: none; 
+            padding: 14px 20px; 
+            border-radius: 8px; 
+            display: inline-block; 
+            font-weight: bold; 
+            width: 100%; 
+            box-sizing: border-box;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .whatsapp-btn:hover { 
+            background: #20ba56; 
+            transform: translateY(-2px);
+        }
+        h2 { margin-top: 0; color: #1a1a1a; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Datos para el pago</h2>
+        <p style="color: #666; font-size: 0.95rem;">Por favor, realiza la transferencia a la siguiente cuenta y envíame el comprobante.</p>
+        
+        <div class="bank-details">
+            <p><strong>Banco:</strong> BBVA</p>
+            <p><strong>Titular:</strong> Leonardo Yahir González</p>
+            <p><strong>CLABE:</strong> <span id="clabe">012 180 01547276633 8</span></p>
+            <button class="copy-btn" onclick="copiarClabe()" id="btn-copiar">Copiar CLABE</button>
+        </div>
+
+        <a href="https://wa.me/525578186163?text=Hola%20Yahir,%20aquí%20tienes%20mi%20comprobante%20de%20pago." class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+            Enviar Comprobante por WhatsApp
+        </a>
+    </div>
+
+    <script>
+        // Función para copiar la CLABE y dar retroalimentación visual
+        function copiarClabe() {
+            const clabe = document.getElementById("clabe").innerText;
+            navigator.clipboard.writeText(clabe).then(() => {
+                const btn = document.getElementById("btn-copiar");
+                btn.innerText = "¡Copiado!";
+                btn.style.background = "#28a745"; // Cambia a verde
+                
+                // Regresa a la normalidad después de 2 segundos
+                setTimeout(() => {
+                    btn.innerText = "Copiar CLABE";
+                    btn.style.background = "#000000";
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+    </script>
+
+</body>
+</html>
